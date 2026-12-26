@@ -1,4 +1,4 @@
-use std::collections::{BTreeMap, HashMap};
+use std::collections::BTreeMap;
 
 const TRACK1: &str = "=";
 
@@ -20,25 +20,28 @@ pub fn part2(notes: &str) -> String {
     ranking(notes, TRACK2)
 }
 
-pub fn part3(notes: &str) -> usize {
-    let rival_plan = parse(notes).into_values().next().unwrap();
+pub fn part3(notes: &str) -> u64 {
+    let (_, rival_plan) = parse(notes).next().unwrap();
     let rival_score = score(TRACK3, 11, &rival_plan);
-    permutations().iter().filter(|&&essence| essence > rival_score).count()
+    let mut wins = 0;
+
+    permutations(&mut String::new(), [5, 3, 3], &mut |plan| {
+        wins += u64::from(score(TRACK3, 11, plan) > rival_score);
+    });
+
+    wins
 }
 
-fn parse(notes: &str) -> HashMap<&str, String> {
-    notes
-        .lines()
-        .map(|line| {
-            let (prefix, suffix) = line.split_once(':').unwrap();
-            (prefix, suffix.replace(',', ""))
-        })
-        .collect()
+fn parse(notes: &str) -> impl Iterator<Item = (&str, String)> {
+    notes.lines().map(|line| {
+        let (prefix, suffix) = line.split_once(':').unwrap();
+        (prefix, suffix.replace(',', ""))
+    })
 }
 
 fn ranking(notes: &str, track: &str) -> String {
     let result: BTreeMap<_, _> =
-        parse(notes).into_iter().map(|(name, plan)| (score(track, 10, &plan), name)).collect();
+        parse(notes).map(|(name, plan)| (score(track, 10, &plan), name)).collect();
     result.into_values().rev().collect()
 }
 
@@ -59,26 +62,19 @@ fn score(track: &str, laps: usize, plan: &str) -> u64 {
         .sum()
 }
 
-fn permutations() -> Vec<u64> {
-    fn helper(scores: &mut Vec<u64>, plan: &mut String, remaining: [u8; 3]) {
-        if remaining == [0; 3] {
-            scores.push(score(TRACK3, 11, plan));
-            return;
-        }
-
+fn permutations(plan: &mut String, remaining: [u8; 3], f: &mut impl FnMut(&str)) {
+    if remaining == [0; 3] {
+        f(plan);
+    } else {
         for (index, segment) in "+-=".chars().enumerate() {
             if remaining[index] > 0 {
                 let mut next = remaining;
                 next[index] -= 1;
 
                 plan.push(segment);
-                helper(scores, plan, next);
+                permutations(plan, next, f);
                 plan.pop();
             }
         }
     }
-
-    let mut scores = Vec::new();
-    helper(&mut scores, &mut String::new(), [5, 3, 3]);
-    scores
 }

@@ -35,7 +35,7 @@ fn top_three(iter: impl Iterator<Item = u8>) -> u64 {
     frequency.into_iter().rev().take(3).product()
 }
 
-fn permutations<F: FnMut([u8; 4])>(mut array: [u8; 4], i: usize, f: &mut F) {
+fn permutations(mut array: [u8; 4], i: usize, f: &mut impl FnMut([u8; 4])) {
     if i == 4 {
         f(array);
     } else {

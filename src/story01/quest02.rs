@@ -1,6 +1,7 @@
 use std::collections::VecDeque;
 use std::mem::swap;
 
+use crate::util::iter::*;
 use crate::util::parse::*;
 
 struct Node<'a> {
@@ -35,11 +36,10 @@ fn solve<'a>(notes: &'a str, swap: fn(&mut Node<'a>, &mut Node<'a>)) -> String {
 
     for line in notes.lines() {
         if line.starts_with("ADD") {
-            let tokens: Vec<_> = line.split(['[', ',', ']']).collect();
+            let tokens = line.split(['[', ',', ']']).chunk::<3>();
             let size = tree.len();
 
-            tree.push(Node::new(tokens[1].unsigned(), tokens[2]));
-            tree.push(Node::new(tokens[4].unsigned(), tokens[5]));
+            tree.extend(tokens.map(|[_, rank, name]| Node::new(rank.unsigned(), name)));
 
             if size > 0 {
                 insert(&mut tree, size, 0);
@@ -74,11 +74,8 @@ fn bfs(nodes: &[Node<'_>], start: usize) -> String {
         }
         messages[depth].push_str(nodes[index].name);
 
-        for next in nodes[index].children.into_iter().flatten() {
-            todo.push_back((next, depth + 1));
-        }
+        todo.extend(nodes[index].children.into_iter().flatten().map(|next| (next, depth + 1)));
     }
 
-    let max = messages.iter().map(String::len).max().unwrap();
-    messages.into_iter().find(|m| m.len() == max).unwrap()
+    messages.into_iter().rev().max_by_key(String::len).unwrap()
 }

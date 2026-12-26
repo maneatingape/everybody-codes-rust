@@ -1,3 +1,4 @@
+use std::array::from_fn;
 use std::collections::VecDeque;
 
 use crate::util::grid::*;
@@ -5,19 +6,15 @@ use crate::util::point::*;
 
 pub fn part1(notes: &str) -> u32 {
     let grid = Grid::parse(notes);
-    let mut result = 0;
+    let trampoline = |point| grid.contains(point) && grid[point] == b'T';
 
-    for y in 0..grid.height - 1 {
-        for x in 0..grid.width - 1 {
-            let point = Point::new(x, y);
-            if grid[point] == b'T' {
-                result += u32::from(grid[point + RIGHT] == b'T');
-                result += u32::from(grid[point + DOWN] == b'T' && odd_parity(point));
-            }
-        }
-    }
-
-    result
+    grid.points()
+        .filter(|&point| trampoline(point))
+        .map(|point| {
+            u32::from(trampoline(point + RIGHT))
+                + u32::from(trampoline(point + DOWN) && odd_parity(point))
+        })
+        .sum()
 }
 
 pub fn part2(notes: &str) -> u32 {
@@ -45,7 +42,7 @@ pub fn part2(notes: &str) -> u32 {
 pub fn part3(notes: &str) -> usize {
     let grid = Grid::parse(notes);
     let start = grid.find(b'S').unwrap();
-    let mut layers = [grid.clone(), grid.clone(), grid.clone()];
+    let mut layers: [_; 3] = from_fn(|_| grid.clone());
     let mut todo = VecDeque::from([(start, 0)]);
 
     while let Some((point, cost)) = todo.pop_front() {

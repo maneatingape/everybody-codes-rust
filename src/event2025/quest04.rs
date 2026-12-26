@@ -17,7 +17,6 @@ pub fn part3(notes: &str) -> u64 {
 
 fn parse(notes: &str) -> (u64, u64, Vec<u64>) {
     let gears: Vec<_> = notes.iter_unsigned().collect();
-    let first = *gears.first().unwrap();
-    let last = *gears.last().unwrap();
+    let [first, .., last] = gears[..] else { unreachable!() };
     (first, last, gears)
 }

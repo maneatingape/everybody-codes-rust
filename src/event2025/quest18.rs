@@ -18,8 +18,8 @@ pub fn part1(notes: &str) -> i64 {
 }
 
 pub fn part2(notes: &str) -> i64 {
-    let Input { free, plants, test_cases: tests } = parse(notes);
-    tests.chunks(free).map(|chunk| calculate(&plants, chunk.to_vec())).sum()
+    let Input { free, plants, test_cases } = parse(notes);
+    test_cases.chunks(free).map(|chunk| calculate(&plants, chunk.to_vec())).sum()
 }
 
 pub fn part3(notes: &str) -> i64 {

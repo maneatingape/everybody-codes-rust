@@ -29,7 +29,7 @@ fn solve(clock: &str) -> i64 {
         })
         .collect();
 
-    hands.sort_by_key(|&(.., limit)| limit);
+    hands.sort_unstable_by_key(|&(.., limit)| limit);
 
     [(0, 1), (0, 2), (1, 2)]
         .into_iter()

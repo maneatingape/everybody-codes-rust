@@ -16,7 +16,7 @@ pub fn part3(notes: &str) -> u64 {
 }
 
 fn solve(mut stacks: Vec<[u64; 3]>) -> u64 {
-    stacks.sort_by_key(|&[_, y, _]| Reverse(y));
+    stacks.sort_unstable_by_key(|&[_, y, _]| Reverse(y));
     let x = stacks[0][0];
 
     let (units, ..) = stacks.iter().fold((0, x, x), |(units, left, right), &[x, y, w]| {

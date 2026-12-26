@@ -1,79 +1,50 @@
 use std::collections::VecDeque;
+use std::iter::from_fn;
 
 use crate::util::grid::*;
 use crate::util::point::*;
 
 pub fn part1(notes: &str) -> u32 {
     let grid = Grid::parse(notes);
-    bfs(&grid, &[Point::new(0, 1)])
+    irrigate(&grid, &[Point::new(0, 1)])
 }
 
 pub fn part2(notes: &str) -> u32 {
     let grid = Grid::parse(notes);
-    bfs(&grid, &[Point::new(0, 1), Point::new(grid.width - 1, grid.height - 2)])
+    irrigate(&grid, &[Point::new(0, 1), Point::new(grid.width - 1, grid.height - 2)])
 }
 
 pub fn part3(notes: &str) -> u32 {
     let grid = Grid::parse(notes);
     let mut distance = grid.same_size_with(0);
 
-    for point in grid.points().filter(|&p| grid[p] == b'P') {
-        flood_fill(&grid, &mut distance, point);
+    for palm in grid.points().filter(|&p| grid[p] == b'P') {
+        bfs(&grid, &[palm]).for_each(|(point, cost)| distance[point] += cost);
     }
 
     grid.points().filter(|&p| grid[p] == b'.').map(|p| distance[p]).min().unwrap()
 }
 
-fn bfs(grid: &Grid<u8>, starts: &[Point]) -> u32 {
-    let mut todo = VecDeque::new();
+fn irrigate(grid: &Grid<u8>, starts: &[Point]) -> u32 {
+    bfs(grid, starts).filter(|&(p, _)| grid[p] == b'P').map(|(_, cost)| cost).max().unwrap()
+}
+
+fn bfs(grid: &Grid<u8>, starts: &[Point]) -> impl Iterator<Item = (Point, u32)> {
+    let mut todo: VecDeque<_> = starts.iter().map(|&start| (start, 0)).collect();
     let mut seen = grid.same_size_with(false);
-    let mut remaining = grid.bytes.iter().filter(|&&b| b == b'P').count();
 
-    for &start in starts {
-        todo.push_back((start, 0));
-        seen[start] = true;
-    }
+    starts.iter().for_each(|&start| seen[start] = true);
 
-    while let Some((point, cost)) = todo.pop_front() {
-        if grid[point] == b'P' {
-            remaining -= 1;
-            if remaining == 0 {
-                return cost;
-            }
-        }
+    from_fn(move || {
+        let (point, cost) = todo.pop_front()?;
 
-        for next in neighbors(grid, point) {
-            if !seen[next] {
+        for next in ORTHOGONAL.map(|o| point + o) {
+            if grid.contains(next) && grid[next] != b'#' && !seen[next] {
                 todo.push_back((next, cost + 1));
                 seen[next] = true;
             }
         }
-    }
 
-    unreachable!()
-}
-
-fn flood_fill(grid: &Grid<u8>, distance: &mut Grid<u32>, start: Point) {
-    let mut todo = VecDeque::from([(start, 0)]);
-    let mut seen = grid.same_size_with(false);
-
-    seen[start] = true;
-
-    while let Some((point, cost)) = todo.pop_front() {
-        distance[point] += cost;
-
-        for next in neighbors(grid, point) {
-            if !seen[next] {
-                todo.push_back((next, cost + 1));
-                seen[next] = true;
-            }
-        }
-    }
-}
-
-fn neighbors(grid: &Grid<u8>, point: Point) -> impl Iterator<Item = Point> {
-    ORTHOGONAL
-        .iter()
-        .map(move |&offset| point + offset)
-        .filter(|&next| grid.contains(next) && grid[next] != b'#')
+        Some((point, cost))
+    })
 }

@@ -31,7 +31,6 @@ pub fn part3(notes: &str) -> u64 {
 
 fn parse(notes: &str) -> Vec<Point> {
     let grid = Grid::parse(notes);
-
     grid.points().filter(|&point| grid[point] == b'*').collect()
 }
 

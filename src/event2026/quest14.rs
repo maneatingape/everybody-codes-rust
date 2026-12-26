@@ -17,15 +17,14 @@ pub fn part2(notes: &str) -> u32 {
 pub fn part3(notes: &str) -> u32 {
     let graph = weights(notes);
     let kinds: Vec<_> = graph.keys().copied().filter(|&kind| kind != OUTSIDE).collect();
-    let mut bindings = u32::MAX;
 
-    for (i, &first) in kinds.iter().enumerate() {
-        for &second in &kinds[i + 1..] {
-            bindings = bindings.min(prim(&graph, &[first, second]));
-        }
-    }
-
-    bindings
+    kinds
+        .iter()
+        .zip(1..)
+        .flat_map(|(&first, rest)| kinds[rest..].iter().map(move |&second| [first, second]))
+        .map(|pair| prim(&graph, &pair))
+        .min()
+        .unwrap()
 }
 
 fn weights(notes: &str) -> HashMap<u8, Vec<(u8, u32)>> {

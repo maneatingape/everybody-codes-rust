@@ -20,14 +20,14 @@ impl Duck {
         let lo = suffix.bytes().fold(0, |lo, b| (lo << 1) | u128::from(b == b'G' || b == b'T'));
         let hi = suffix.bytes().fold(0, |hi, b| (hi << 1) | u128::from(b == b'C' || b == b'T'));
 
-        Duck { scales, size, lo, hi }
+        Self { scales, size, lo, hi }
     }
 
-    fn same(&self, other: &Duck) -> u32 {
+    fn same(&self, other: &Self) -> u32 {
         self.size - ((self.lo ^ other.lo) | (self.hi ^ other.hi)).count_ones()
     }
 
-    fn has_parents(&self, first: &Duck, second: &Duck) -> bool {
+    fn has_parents(&self, first: &Self, second: &Self) -> bool {
         let lo = (self.lo ^ first.lo) & (self.lo ^ second.lo);
         let hi = (self.hi ^ first.hi) & (self.hi ^ second.hi);
         (lo | hi) == 0

@@ -1,3 +1,4 @@
+use crate::util::iter::*;
 use crate::util::parse::*;
 
 pub fn part1(notes: &str) -> usize {
@@ -13,13 +14,14 @@ pub fn part3(notes: &str) -> usize {
 }
 
 fn solve(notes: &str) -> [usize; 2] {
-    let tokens: Vec<_> = notes.lines().flat_map(|line| line.split('=')).collect();
+    let values = notes.lines().map(|line| line.split_once('=').unwrap().1);
+    let [width, height, horizontal, vertical] = values.chunk::<4>().next().unwrap();
     let double = |s: &str| s.repeat(2).bytes().map(u8::to_decimal).collect::<Vec<usize>>();
 
-    let width = tokens[1].unsigned();
-    let height = tokens[3].unsigned();
-    let horizontal = double(tokens[5]);
-    let vertical = double(tokens[7]);
+    let width = width.unsigned();
+    let height = height.unsigned();
+    let horizontal = double(horizontal);
+    let vertical = double(vertical);
 
     let rows = horizontal.len();
     let columns = vertical.len();

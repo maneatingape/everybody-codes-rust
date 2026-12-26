@@ -2,16 +2,14 @@ use crate::util::grid::*;
 use crate::util::point::*;
 
 pub fn part1(notes: &str) -> i32 {
-    let (prefix, suffix) = notes.split_once("\n\n").unwrap();
-    let grid = Grid::parse(prefix);
-    suffix.lines().zip(0..).map(|(behavior, slot)| drop(&grid, behavior, slot)).sum()
+    let (grid, behaviors) = parse(notes);
+    behaviors.iter().zip(0..).map(|(behavior, slot)| drop(&grid, behavior, slot)).sum()
 }
 
 pub fn part2(notes: &str) -> i32 {
-    let (prefix, suffix) = notes.split_once("\n\n").unwrap();
-    let grid = Grid::parse(prefix);
-    suffix
-        .lines()
+    let (grid, behaviors) = parse(notes);
+    behaviors
+        .iter()
         .map(|behavior| {
             (0..(grid.width + 1) / 2).map(|slot| drop(&grid, behavior, slot)).max().unwrap()
         })
@@ -19,9 +17,7 @@ pub fn part2(notes: &str) -> i32 {
 }
 
 pub fn part3(notes: &str) -> String {
-    let (prefix, suffix) = notes.split_once("\n\n").unwrap();
-    let grid = Grid::parse(prefix);
-    let behaviors: Vec<_> = suffix.lines().collect();
+    let (grid, behaviors) = parse(notes);
 
     let size = 1 << behaviors.len();
     let mut min = vec![1_000_000; size];
@@ -44,6 +40,11 @@ pub fn part3(notes: &str) -> String {
     }
 
     format!("{} {}", min[size - 1], max[size - 1])
+}
+
+fn parse(notes: &str) -> (Grid<u8>, Vec<&str>) {
+    let (prefix, suffix) = notes.split_once("\n\n").unwrap();
+    (Grid::parse(prefix), suffix.lines().collect())
 }
 
 fn drop(grid: &Grid<u8>, behavior: &str, slot: i32) -> i32 {

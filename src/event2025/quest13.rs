@@ -23,13 +23,11 @@ fn ranges(notes: &str, turns: u64) -> u64 {
     let pairs: Vec<_> = notes.iter_unsigned().chunk::<2>().collect();
     let mut wheel = vec![(1, 1, 1)];
 
-    for &[start, end] in pairs.iter().step_by(2) {
-        wheel.push((start, end, end - start + 1));
-    }
+    let right = pairs.iter().step_by(2);
+    let left = pairs.iter().skip(1).step_by(2).rev();
 
-    for &[start, end] in pairs.iter().skip(1).step_by(2).rev() {
-        wheel.push((end, start, end - start + 1));
-    }
+    wheel.extend(right.map(|&[start, end]| (start, end, end - start + 1)));
+    wheel.extend(left.map(|&[start, end]| (end, start, end - start + 1)));
 
     let total: u64 = wheel.iter().map(|&(.., size)| size).sum();
     let mut remaining = turns % total;

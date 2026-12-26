@@ -16,7 +16,7 @@ impl Dice {
     fn new(line: &str) -> Self {
         let mut faces: Vec<_> = line.iter_signed().skip(1).collect();
         let seed = faces.pop().unwrap() as usize;
-        Dice { faces, seed, pulse: seed, index: 0, roll_number: 1 }
+        Self { faces, seed, pulse: seed, index: 0, roll_number: 1 }
     }
 
     fn roll(&mut self) -> i32 {
@@ -50,18 +50,18 @@ pub fn part2(notes: &str) -> String {
     let mut result: Vec<_> = prefix
         .lines()
         .map(Dice::new)
-        .enumerate()
-        .map(|(id, mut die)| {
+        .zip(1..)
+        .map(|(mut die, id)| {
             let rolls: usize = track
                 .iter()
                 .map(|&target| repeat_with(|| die.roll()).position(|roll| roll == target).unwrap())
                 .sum();
-            (id + 1, rolls)
+            (rolls, id)
         })
         .collect();
 
-    result.sort_unstable_by_key(|&(_, rolls)| rolls);
-    result.iter().map(|(id, _)| id.to_string()).collect::<Vec<_>>().join(",")
+    result.sort_unstable();
+    result.iter().map(|(_, id)| id.to_string()).collect::<Vec<_>>().join(",")
 }
 
 pub fn part3(notes: &str) -> usize {
