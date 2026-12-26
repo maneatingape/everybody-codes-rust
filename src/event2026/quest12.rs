@@ -59,6 +59,6 @@ fn solve(notes: &str) -> i32 {
 fn bounds(points: &HashSet<Point>) -> Option<(i32, i32, i32, i32)> {
     points
         .iter()
-        .map(|p| (p.x, p.x, p.y, p.y))
+        .map(|point| (point.x, point.x, point.y, point.y))
         .reduce(|(x0, x1, y0, y1), (x, _, y, _)| (x0.min(x), x1.max(x), y0.min(y), y1.max(y)))
 }

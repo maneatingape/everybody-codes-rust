@@ -63,7 +63,7 @@ pub fn part3(notes: &str) -> u32 {
     let mut steps = 0;
     let mut direction = [UP, RIGHT, DOWN, LEFT].into_iter().flat_map(|d| [d; 3]).cycle();
 
-    let bones: Vec<_> = grid.points().filter(|&p| grid[p] == b'#').collect();
+    let bones: Vec<_> = grid.points().filter(|&point| grid[point] == b'#').collect();
     let mut fill = (*b"ab").into_iter().cycle();
     let mut current_fill = b'.';
 

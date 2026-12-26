@@ -12,7 +12,11 @@ pub fn part1(notes: &str) -> i64 {
 }
 
 pub fn part2(notes: &str) -> i64 {
-    solve(notes, 10_000)
+    part2_testable(notes, 10_000)
+}
+
+pub fn part2_testable(notes: &str, lives: i64) -> i64 {
+    solve(notes, lives)
 }
 
 pub fn part3(notes: &str) -> i64 {
@@ -29,7 +33,7 @@ fn parse(notes: &str, lives: i64) -> (Grid<u8>, Vec<Ghost>) {
     (grid, ghosts)
 }
 
-pub fn solve(notes: &str, lives: i64) -> i64 {
+fn solve(notes: &str, lives: i64) -> i64 {
     let (grid, mut ghosts) = parse(notes, lives);
     let mut rounds = 0;
     let mut seen = HashMap::new();

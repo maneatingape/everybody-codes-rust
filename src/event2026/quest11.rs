@@ -37,10 +37,10 @@ pub fn part3(notes: &str) -> u32 {
         .unwrap()
 }
 
-fn parse(notes: &str, neighbours: usize) -> (Ring, u32) {
+fn parse(notes: &str, neighbors: usize) -> (Ring, u32) {
     let size = notes.unsigned();
     let mut ring = Vec::from_fn(size, |from| {
-        (1..=neighbours).chain(size - neighbours..size).map(|delta| (from + delta) % size).collect()
+        (1..=neighbors).chain(size - neighbors..size).map(|delta| (from + delta) % size).collect()
     });
 
     let normal = strain(&ring, 0);

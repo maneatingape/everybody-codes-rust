@@ -17,9 +17,9 @@ pub fn part3(notes: &str) -> i32 {
 fn targets(notes: &str) -> i32 {
     let grid = Grid::parse(notes);
     grid.points()
-        .map(|p| match grid[p] {
-            b'T' => ranking(p.x - 1, grid.height - 2 - p.y),
-            b'H' => 2 * ranking(p.x - 1, grid.height - 2 - p.y),
+        .map(|point| match grid[point] {
+            b'T' => ranking(point.x - 1, grid.height - 2 - point.y),
+            b'H' => 2 * ranking(point.x - 1, grid.height - 2 - point.y),
             _ => 0,
         })
         .sum()

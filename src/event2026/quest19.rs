@@ -20,8 +20,8 @@ pub fn part3(notes: &str) -> usize {
 }
 
 fn pairs(notes: &str) -> impl Iterator<Item = (u8, u8)> {
-    let (first, second) = notes.split_once("\n\n").unwrap();
-    first.bytes().zip(second.bytes()).filter(|&(first, _)| first != b'\n')
+    let (prefix, suffix) = notes.split_once("\n\n").unwrap();
+    prefix.bytes().zip(suffix.bytes()).filter(|&(first, _)| first != b'\n')
 }
 
 fn mix(first: u8, second: u8) -> u8 {

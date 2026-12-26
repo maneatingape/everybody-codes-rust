@@ -76,7 +76,7 @@ fn collect(grid: &mut Grid<u32>, seen: &mut HashSet<Point>, start: Point) -> (u3
 fn neighbors(grid: &Grid<u32>, point: Point) -> impl Iterator<Item = Point> {
     ORTHOGONAL
         .iter()
-        .map(move |&offset| point + offset)
+        .map(move |&o| point + o)
         .filter(|&next| grid.contains(next) && grid[next] != WALL)
 }
 

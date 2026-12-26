@@ -45,7 +45,7 @@ fn part1_test() {
 
 #[test]
 fn part2_test() {
-    assert_eq!(solve(EXAMPLE1, 10), 53);
+    assert_eq!(part2_testable(EXAMPLE1, 10), 53);
 }
 
 #[test]

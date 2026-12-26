@@ -60,11 +60,6 @@ pub fn part3(notes: &str) -> u32 {
     energy
 }
 
-fn solve(notes: &str, rounds: usize) -> u32 {
-    let (grid, edges) = parse(notes);
-    edges.iter().take(rounds).map(|(direction, edge)| round(&grid, *direction, edge)).sum()
-}
-
 fn parse(notes: &str) -> (Grid<u8>, [(Point, Vec<Point>); 6]) {
     let grid = Grid::parse(notes);
     let edge = |direction| {
@@ -75,6 +70,11 @@ fn parse(notes: &str) -> (Grid<u8>, [(Point, Vec<Point>); 6]) {
     let edges = DIRECTIONS.map(|direction| (direction, edge(direction)));
 
     (grid, edges)
+}
+
+fn solve(notes: &str, rounds: usize) -> u32 {
+    let (grid, edges) = parse(notes);
+    edges.iter().take(rounds).map(|(direction, edge)| round(&grid, *direction, edge)).sum()
 }
 
 fn round(grid: &Grid<u8>, direction: Point, edge: &[Point]) -> u32 {

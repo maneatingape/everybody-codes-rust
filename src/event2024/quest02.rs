@@ -40,17 +40,17 @@ pub fn part3(notes: &str) -> u64 {
 }
 
 fn parse(notes: &str, reverse: bool) -> (Vec<String>, &str) {
-    let (first, second) = notes.split_once("\n\n").unwrap();
+    let (prefix, suffix) = notes.split_once("\n\n").unwrap();
     let mut words = Vec::new();
 
-    for token in first[6..].split(',') {
+    for token in prefix[6..].split(',') {
         words.push(String::from(token));
         if reverse {
             words.push(token.chars().rev().collect());
         }
     }
 
-    (words, second)
+    (words, suffix)
 }
 
 fn find(grid: &Grid<u8>, found: &mut Grid<u64>, word: &str, start: Point, direction: Point) {

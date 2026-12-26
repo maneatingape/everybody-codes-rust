@@ -38,7 +38,7 @@ pub fn part1_testable(notes: &str, rounds: i32) -> usize {
             .collect();
     }
 
-    dragons.iter().filter(|&&p| grid[p] == b'S').count()
+    dragons.iter().filter(|&&point| grid[point] == b'S').count()
 }
 
 pub fn part2(notes: &str) -> usize {

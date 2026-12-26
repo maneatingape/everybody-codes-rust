@@ -18,15 +18,15 @@ pub fn part3(notes: &str) -> u32 {
     let grid = Grid::parse(notes);
     let mut distance = grid.same_size_with(0);
 
-    for palm in grid.points().filter(|&p| grid[p] == b'P') {
+    for palm in grid.points().filter(|&point| grid[point] == b'P') {
         bfs(&grid, &[palm]).for_each(|(point, cost)| distance[point] += cost);
     }
 
-    grid.points().filter(|&p| grid[p] == b'.').map(|p| distance[p]).min().unwrap()
+    grid.points().filter(|&point| grid[point] == b'.').map(|point| distance[point]).min().unwrap()
 }
 
 fn irrigate(grid: &Grid<u8>, starts: &[Point]) -> u32 {
-    bfs(grid, starts).filter(|&(p, _)| grid[p] == b'P').map(|(_, cost)| cost).max().unwrap()
+    bfs(grid, starts).filter(|&(point, _)| grid[point] == b'P').map(|(_, cost)| cost).max().unwrap()
 }
 
 fn bfs(grid: &Grid<u8>, starts: &[Point]) -> impl Iterator<Item = (Point, u32)> {

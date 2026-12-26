@@ -37,7 +37,7 @@ pub fn part3(notes: &str) -> String {
     current_min[middle] = 0;
 
     for spins in 1..=256 {
-        for i in (middle - spins)..=(middle + spins) {
+        for i in middle - spins..=middle + spins {
             let left = middle.saturating_sub(i);
             let right = i.saturating_sub(middle);
             let coins = score(&wheels, spins, left, right);
@@ -71,16 +71,16 @@ fn parse(notes: &str) -> Vec<(usize, Vec<&str>)> {
 }
 
 fn score(wheels: &[(usize, Vec<&str>)], spins: usize, left: usize, right: usize) -> usize {
-    let mut freq = [0_usize; 128];
+    let mut frequency = [0_usize; 128];
 
     for (number, faces) in wheels {
         let size = faces.len();
         let top = (number * spins + right + size - left % size) % size;
         let face = faces[top].as_bytes();
 
-        freq[usize::from(face[0])] += 1;
-        freq[usize::from(face[2])] += 1;
+        frequency[usize::from(face[0])] += 1;
+        frequency[usize::from(face[2])] += 1;
     }
 
-    freq.iter().map(|f| f.saturating_sub(2)).sum()
+    frequency.iter().map(|f| f.saturating_sub(2)).sum()
 }

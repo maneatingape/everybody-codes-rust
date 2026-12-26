@@ -24,7 +24,7 @@ pub fn part2(notes: &str) -> u32 {
 }
 
 pub fn part3(notes: &str) -> u32 {
-    let mut groups: HashMap<_, Vec<_>> = HashMap::new();
+    let mut groups = HashMap::new();
 
     for (id, [red, green, blue, shine]) in notes.lines().map(parse) {
         let color = if red > green.max(blue) {
@@ -41,7 +41,7 @@ pub fn part3(notes: &str) -> u32 {
             33.. => "shiny",
             _ => continue,
         };
-        groups.entry((color, finish)).or_default().push(id);
+        groups.entry((color, finish)).or_insert_with(Vec::new).push(id);
     }
 
     groups.values().max_by_key(|group| group.len()).unwrap().iter().sum()

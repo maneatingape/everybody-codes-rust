@@ -47,8 +47,8 @@ fn step(grid: &mut Grid<u8>, next: &mut Grid<u8>) -> u64 {
     for point in grid.points() {
         let count = CORNERS
             .iter()
-            .map(|&d| d + point)
-            .filter(|&p| grid.contains(p) && grid[p] == b'#')
+            .map(|&d| point + d)
+            .filter(|&neighbor| grid.contains(neighbor) && grid[neighbor] == b'#')
             .count();
 
         let on = (grid[point] == b'#') != count.is_multiple_of(2);

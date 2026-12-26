@@ -11,8 +11,8 @@ pub struct Grid<T> {
 
 impl Grid<u8> {
     #[must_use]
-    pub fn parse(input: &str) -> Self {
-        let raw: Vec<_> = input.lines().map(str::as_bytes).collect();
+    pub fn parse(notes: &str) -> Self {
+        let raw: Vec<_> = notes.lines().map(str::as_bytes).collect();
 
         let width = raw[0].len() as i32;
         let height = raw.len() as i32;

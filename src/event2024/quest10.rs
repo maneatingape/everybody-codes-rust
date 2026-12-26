@@ -53,14 +53,14 @@ fn solve(grid: &mut Grid<u8>, corner: Point) -> Option<i32> {
     for y in 2..6 {
         for x in 2..6 {
             let mut row = 0;
-            let mut col = 0;
+            let mut column = 0;
 
             for i in 0..8 {
                 row |= to_mask(grid[corner + Point::new(i, y)]);
-                col |= to_mask(grid[corner + Point::new(x, i)]);
+                column |= to_mask(grid[corner + Point::new(x, i)]);
             }
 
-            let unique = row & col;
+            let unique = row & column;
             if unique.count_ones() == 1 {
                 let point = corner + Point::new(x, y);
                 grid[point] = to_ascii(unique);

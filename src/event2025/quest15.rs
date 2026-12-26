@@ -41,12 +41,12 @@ fn solve(notes: &str) -> i32 {
 
     let xs: Vec<_> = xs.into_iter().collect();
     let ys: Vec<_> = ys.into_iter().collect();
-    let shrink = |p: Point| {
-        let x = xs.binary_search(&p.x).unwrap();
-        let y = ys.binary_search(&p.y).unwrap();
+    let shrink = |point: Point| {
+        let x = xs.binary_search(&point.x).unwrap();
+        let y = ys.binary_search(&point.y).unwrap();
         Point::new(x as i32, y as i32)
     };
-    let expand = |p: Point| Point::new(xs[p.x as usize], ys[p.y as usize]);
+    let expand = |point: Point| Point::new(xs[point.x as usize], ys[point.y as usize]);
     let mut grid = Grid::new(xs.len() as i32, ys.len() as i32, b'.');
 
     for (from, to) in walls {
@@ -66,7 +66,7 @@ fn solve(notes: &str) -> i32 {
     let mut todo = VecDeque::from([(start, 0)]);
 
     while let Some((from, cost)) = todo.pop_front() {
-        for to in ORTHOGONAL.map(|o| o + from) {
+        for to in ORTHOGONAL.map(|o| from + o) {
             if grid.contains(to) {
                 let next_cost = cost + expand(from).manhattan(expand(to));
                 if grid[to] != b'#' {

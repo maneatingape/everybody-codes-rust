@@ -1,7 +1,7 @@
 use crate::util::parse::*;
 
 pub fn part1(notes: &str) -> u64 {
-    let blocks: u64 = notes.unsigned();
+    let blocks = notes.unsigned::<u64>();
     let height = blocks.isqrt() + 1;
     let width = 2 * height - 1;
     let missing = height * height - blocks;
@@ -10,7 +10,7 @@ pub fn part1(notes: &str) -> u64 {
 
 pub fn part2(notes: &str) -> u64 {
     let supply = 20240000;
-    let priests: u64 = notes.unsigned();
+    let priests = notes.unsigned::<u64>();
 
     let mut width = 1;
     let mut layer = 1;
@@ -27,7 +27,7 @@ pub fn part2(notes: &str) -> u64 {
 
 pub fn part3(notes: &str) -> u64 {
     let supply = 202400000;
-    let priests: u64 = notes.unsigned();
+    let priests = notes.unsigned::<u64>();
 
     let mut width = 1;
     let mut layer = 1;

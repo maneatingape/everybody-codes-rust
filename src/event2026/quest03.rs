@@ -4,11 +4,11 @@ use crate::util::iter::*;
 use crate::util::parse::*;
 
 pub fn part1(notes: &str) -> u64 {
-    notes.iter_unsigned().chunk::<2>().map(|[base, vote]| parse(base, vote)).sum()
+    notes.iter_unsigned().chunk::<2>().map(|[base, vote]| convert(base, vote)).sum()
 }
 
 pub fn part2(notes: &str) -> u64 {
-    notes.iter_unsigned().chunk::<2>().map(|[base, vote]| parse(base, vote)).sum()
+    notes.iter_unsigned().chunk::<2>().map(|[base, vote]| convert(base, vote)).sum()
 }
 
 pub fn part3(notes: &str) -> u64 {
@@ -16,13 +16,13 @@ pub fn part3(notes: &str) -> u64 {
         .iter_unsigned()
         .chunk::<3>()
         .filter_map(|[_, base, vote]| {
-            let number = parse(base, vote);
-            (0..vote).all(|smaller| parse(base, smaller) != number).then_some(number)
+            let number = convert(base, vote);
+            (0..vote).all(|smaller| convert(base, smaller) != number).then_some(number)
         })
         .sum()
 }
 
-fn parse(base: u64, vote: u64) -> u64 {
+fn convert(base: u64, vote: u64) -> u64 {
     digits(vote)
         .zip(digits(base).cycle())
         .zip(0..)

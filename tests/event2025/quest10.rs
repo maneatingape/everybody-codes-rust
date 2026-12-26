@@ -30,27 +30,27 @@ S.S..S..S###.
 .#...#.S#...S
 SS...#.S.#S..";
 
-const EXAMPLE3_1: &str = "\
+const EXAMPLE3: &str = "\
 SSS
 ..#
 #.#
 #D.";
 
-const EXAMPLE3_2: &str = "\
+const EXAMPLE4: &str = "\
 SSS
 ..#
 ..#
 .##
 .D#";
 
-const EXAMPLE3_3: &str = "\
+const EXAMPLE5: &str = "\
 ..S..
 .....
 ..#..
 .....
 ..D..";
 
-const EXAMPLE3_4: &str = "\
+const EXAMPLE6: &str = "\
 .SS.S
 #...#
 ...#.
@@ -58,7 +58,7 @@ const EXAMPLE3_4: &str = "\
 .####
 ##D.#";
 
-const EXAMPLE3_5: &str = "\
+const EXAMPLE7: &str = "\
 SSS.S
 .....
 #.#.#
@@ -77,9 +77,9 @@ fn part2_test() {
 
 #[test]
 fn part3_test() {
-    assert_eq!(part3(EXAMPLE3_1), 15);
-    assert_eq!(part3(EXAMPLE3_2), 8);
-    assert_eq!(part3(EXAMPLE3_3), 44);
-    assert_eq!(part3(EXAMPLE3_4), 4406);
-    assert_eq!(part3(EXAMPLE3_5), 13033988838);
+    assert_eq!(part3(EXAMPLE3), 15);
+    assert_eq!(part3(EXAMPLE4), 8);
+    assert_eq!(part3(EXAMPLE5), 44);
+    assert_eq!(part3(EXAMPLE6), 4406);
+    assert_eq!(part3(EXAMPLE7), 13033988838);
 }

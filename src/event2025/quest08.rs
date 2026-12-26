@@ -2,12 +2,12 @@ use crate::util::integer::*;
 use crate::util::parse::*;
 
 pub fn part1(notes: &str) -> usize {
-    parse(notes).iter().filter(|(s, e)| e - s == 16).count()
+    parse(notes).iter().filter(|(start, end)| end - start == 16).count()
 }
 
 pub fn part2(notes: &str) -> i32 {
     let mut links = vec![Vec::new(); 257];
-    let mut freq = vec![0; 258];
+    let mut frequency = vec![0; 258];
     let mut result = 0;
 
     for (start, end) in parse(notes) {
@@ -16,11 +16,11 @@ pub fn part2(notes: &str) -> i32 {
 
     for (start, ends) in links.iter().enumerate() {
         for &end in ends {
-            result += freq[start + 1..end].iter().sum::<i32>();
+            result += frequency[start + 1..end].iter().sum::<i32>();
         }
 
         for &end in ends {
-            freq[end] += 1;
+            frequency[end] += 1;
         }
     }
 
@@ -61,6 +61,6 @@ pub fn part3(notes: &str) -> i32 {
 }
 
 fn parse(notes: &str) -> Vec<(usize, usize)> {
-    let nails: Vec<usize> = notes.iter_unsigned().collect();
+    let nails: Vec<_> = notes.iter_unsigned::<usize>().collect();
     nails.array_windows().map(|&[a, b]| a.minmax(b)).collect()
 }

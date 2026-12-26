@@ -32,7 +32,7 @@ pub fn part3(notes: &str) -> i32 {
     seen[start][0] = closest;
 
     while let Some((time, (point, parity, closest))) = todo.pop() {
-        for next in ORTHOGONAL.map(|o| o + point) {
+        for next in ORTHOGONAL.map(|o| point + o) {
             if !grid.contains(next) {
                 continue;
             }

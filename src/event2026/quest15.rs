@@ -109,6 +109,13 @@ pub fn part3(notes: &str) -> u64 {
     unreachable!()
 }
 
+fn parse(notes: &str) -> (Grid<u8>, Point, Point) {
+    let grid = Grid::parse(notes);
+    let start = grid.find(b'S').unwrap();
+    let end = grid.find(b'E').unwrap();
+    (grid, start, end)
+}
+
 fn moves(
     grid: &Grid<u8>,
     position: Point,
@@ -142,11 +149,4 @@ fn find_cycles(grid: &Grid<u8>, start: Point, turn: fn(Point) -> Point) -> Vec<(
     }
 
     cycles
-}
-
-fn parse(notes: &str) -> (Grid<u8>, Point, Point) {
-    let grid = Grid::parse(notes);
-    let start = grid.find(b'S').unwrap();
-    let end = grid.find(b'E').unwrap();
-    (grid, start, end)
 }

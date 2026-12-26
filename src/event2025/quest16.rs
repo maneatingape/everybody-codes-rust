@@ -3,7 +3,7 @@ use crate::util::parse::*;
 const BLOCKS: usize = 202520252025000;
 
 pub fn part1(notes: &str) -> usize {
-    notes.iter_unsigned().map(|n: usize| 90 / n).sum()
+    notes.iter_unsigned::<usize>().map(|n| 90 / n).sum()
 }
 
 pub fn part2(notes: &str) -> usize {

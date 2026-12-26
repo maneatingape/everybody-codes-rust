@@ -18,15 +18,15 @@ pub fn part3(notes: &str) -> u32 {
 fn dig(notes: &str, neighbors: &[Point]) -> u32 {
     let grid = Grid::parse(notes);
     let mut depth = grid.same_size_with(0);
-    let mut todo: VecDeque<_> = grid.points().filter(|&p| grid[p] == b'#').collect();
+    let mut todo: VecDeque<_> = grid.points().filter(|&point| grid[point] == b'#').collect();
 
-    while let Some(p) = todo.pop_front() {
+    while let Some(point) = todo.pop_front() {
         if neighbors
             .iter()
-            .all(|&n| depth[p] <= if depth.contains(p + n) { depth[p + n] } else { 0 })
+            .all(|&n| depth[point] <= if depth.contains(point + n) { depth[point + n] } else { 0 })
         {
-            depth[p] += 1;
-            todo.push_back(p);
+            depth[point] += 1;
+            todo.push_back(point);
         }
     }
 

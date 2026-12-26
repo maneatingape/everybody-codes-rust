@@ -1,10 +1,10 @@
 use everybody_codes::event2024::quest08::*;
 
-const EXAMPLE: &str = "13";
+const EXAMPLE1: &str = "13";
 
 #[test]
 fn part1_test() {
-    assert_eq!(part1(EXAMPLE), 21);
+    assert_eq!(part1(EXAMPLE1), 21);
 }
 
 #[test]

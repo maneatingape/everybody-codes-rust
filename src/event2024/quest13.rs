@@ -32,8 +32,8 @@ fn dijkstra(notes: &str, start: u8, end: u8) -> u32 {
                 let cost = cost + diff.min(10 - diff) + 1;
 
                 if seen[next] > cost {
-                    seen[next] = cost;
                     todo.push(cost, next);
+                    seen[next] = cost;
                 }
             }
         }
