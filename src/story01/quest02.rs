@@ -10,12 +10,6 @@ struct Node<'a> {
     children: [Option<usize>; 2],
 }
 
-impl Node<'_> {
-    fn new(rank: u64, name: &str) -> Node<'_> {
-        Node { rank, name, children: [None; 2] }
-    }
-}
-
 pub fn part1(notes: &str) -> String {
     solve(notes, |_, _| ())
 }
@@ -39,7 +33,11 @@ fn solve<'a>(notes: &'a str, swap: fn(&mut Node<'a>, &mut Node<'a>)) -> String {
             let tokens = line.split(['[', ',', ']']).chunk::<3>();
             let size = tree.len();
 
-            tree.extend(tokens.map(|[_, rank, name]| Node::new(rank.unsigned(), name)));
+            tree.extend(tokens.map(|[_, rank, name]| Node {
+                rank: rank.unsigned(),
+                name,
+                children: [None; 2],
+            }));
 
             if size > 0 {
                 insert(&mut tree, size, 0);

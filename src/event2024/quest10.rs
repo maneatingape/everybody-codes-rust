@@ -52,15 +52,10 @@ pub fn part3(notes: &str) -> i32 {
 fn solve(grid: &mut Grid<u8>, corner: Point) -> Option<i32> {
     for y in 2..6 {
         for x in 2..6 {
-            let mut row = 0;
-            let mut column = 0;
-
-            for i in 0..8 {
-                row |= to_mask(grid[corner + Point::new(i, y)]);
-                column |= to_mask(grid[corner + Point::new(x, i)]);
-            }
-
+            let row = (0..8).fold(0, |mask, i| mask | to_mask(grid[corner + Point::new(i, y)]));
+            let column = (0..8).fold(0, |mask, i| mask | to_mask(grid[corner + Point::new(x, i)]));
             let unique = row & column;
+
             if unique.count_ones() == 1 {
                 let point = corner + Point::new(x, y);
                 grid[point] = to_ascii(unique);

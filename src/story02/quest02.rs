@@ -3,15 +3,12 @@ use std::collections::VecDeque;
 const SHOTS: [u8; 3] = *b"RGB";
 
 pub fn part1(notes: &str) -> usize {
-    let balloons = notes.trim().as_bytes();
-    let mut index = 0;
+    let mut balloons = notes.trim().bytes().peekable();
     let mut bolts = 0;
 
-    while index < balloons.len() {
-        index += 1 + balloons[index..]
-            .iter()
-            .position(|&b| b != SHOTS[bolts % 3])
-            .unwrap_or(balloons.len());
+    while balloons.peek().is_some() {
+        // Each bolt pops every matching balloon plus the first mismatch.
+        balloons.find(|&b| b != SHOTS[bolts % 3]);
         bolts += 1;
     }
 

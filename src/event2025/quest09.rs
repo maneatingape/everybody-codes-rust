@@ -66,24 +66,24 @@ pub fn part3(notes: &str) -> u32 {
 fn links(notes: &str) -> Vec<[Duck; 3]> {
     let ducks: Vec<_> = notes.lines().map(Duck::new).collect();
     let mut order = ducks.clone();
-    let mut links = Vec::new();
 
-    'outer: for child in ducks {
+    let parents = |child: Duck| {
         order.sort_unstable_by_key(|duck| Reverse(child.same(duck)));
 
         for (i, first) in order.iter().enumerate().skip(2) {
             for second in &order[1..i] {
                 if child.same(first) + child.same(second) < child.size {
-                    continue 'outer;
+                    return None;
                 }
 
                 if child.has_parents(first, second) {
-                    links.push([child, *first, *second]);
-                    continue 'outer;
+                    return Some([child, *first, *second]);
                 }
             }
         }
-    }
 
-    links
+        None
+    };
+
+    ducks.into_iter().filter_map(parents).collect()
 }
